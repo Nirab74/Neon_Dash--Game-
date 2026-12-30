@@ -1,0 +1,6 @@
+{
+  "name": "NEON DASH",
+  "description": "3D Endless Runner browser game. Run Beyond Limits. Created and Developed by Nirab Debnath.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

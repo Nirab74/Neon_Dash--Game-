@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Oxanium", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-amber: #f59e0b;
+  --color-neon-rose: #f43f5e;
+  --color-neon-emerald: #10b981;
+  --color-night-canvas: #0b0f22;
+  --color-night-surface: #131933;
+  --color-night-elevated: #1c2447;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-body);
+    background-color: #0b0f22;
+    color: #f1f5f9;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  #root {
+    position: fixed;
+    inset: 0;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+
+  /* Comfortable mobile slider thumbs */
+  input[type="range"] {
+    min-height: 36px;
+    touch-action: pan-x;
+  }
+}
+
+.game-canvas-touch {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+/* Safe-area inset helpers for notched phones & gesture bars */
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+.pt-safe-sm {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+.pb-safe-lg {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+.pl-safe {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+}
+.pr-safe {
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+.px-safe {
+  padding-left: max(0.75rem, env(safe-area-inset-left));
+  padding-right: max(0.75rem, env(safe-area-inset-right));
+}
+.neon-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek scrollbars for modal lists */
+.neon-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.neon-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 9999px;
+}
+.neon-scroll::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.45);
+  border-radius: 9999px;
+}
+.neon-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.75);
+}
+
+/* Premium metallic silver + electric-blue signature wordmark */
+@keyframes ndMetallicSheen {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.signature-metal {
+  background-image: linear-gradient(
+    110deg,
+    #cbd5e1 0%,
+    #f8fafc 20%,
+    #7dd3fc 38%,
+    #ffffff 50%,
+    #38bdf8 64%,
+    #e2e8f0 82%,
+    #94a3b8 100%
+  );
+  background-size: 240% auto;
+  animation: ndMetallicSheen 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.42))
+    drop-shadow(0 2px 6px rgba(2, 6, 23, 0.75));
+}
+
+.signature-glow {
+  text-shadow:
+    0 0 10px rgba(56, 189, 248, 0.65),
+    0 0 24px rgba(56, 189, 248, 0.32),
+    0 2px 4px rgba(15, 23, 42, 0.85);
+}
+
+.title-glow {
+  text-shadow:
+    0 4px 28px rgba(34, 211, 238, 0.55),
+    0 0 12px rgba(244, 63, 94, 0.25);
+}
+
+/* Subtle screen transitions */
+@keyframes ndFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-nd-in {
+  animation: ndFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ndSlideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-nd-toast {
+  animation: ndSlideUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-nd-in,
+  .animate-nd-toast,
+  .signature-metal {
+    animation: none;
+  }
+}
